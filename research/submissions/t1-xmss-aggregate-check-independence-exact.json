@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact leanXMSS aggregate-check independence - verify/verifyAggregates fibers singletons, neither acceptance implies the other (formal)",
+  "claim": "Exact specification frontier for the pinned EthLib leanXMSS checks on Summit T1. EthLib.Cryptography.Xmss.XMSSChecks (pinned 7e6e4b91) bundles a per-key verdict function verify : XMSSPubkey -> Bytes32 -> XMSSSignature -> Bool with an aggregate verdict function verifyAggregates : Array XMSSAggregateStatement -> ByteArray -> Bool for STARK proofs of many signatures, and its documentation notes the structure does not tie the second check to the first. Selected theorem Contribution.result proves this gap is exact and total, with 0 hypotheses: (1) aggregate fiber singleton: for every checks C and every aggregate verdict function g there is exactly one checks C' with C'.verify = C.verify and C'.verifyAggregates = g, so fixing the per-key check constrains the aggregate check not at all, and the replacement is unique; (2) per-key fiber singleton: for every C and every per-key verdict function f there is exactly one C' with C'.verify = f and C'.verifyAggregates = C.verifyAggregates, so fixing the aggregate check constrains the per-key check not at all; (3) pinned dichotomy: XMSSChecks.acceptAll.verifyAggregates accepts every statement array and proof, while XMSSChecks.rejectAll.verify rejects every key, message and signature; (4) both mixed extremes occur: some checks accept every aggregate proof while rejecting every per-key signature, and some checks reject every aggregate proof while accepting every per-key signature. Hence aggregate acceptance alone carries zero per-key information and per-key acceptance alone carries zero aggregate information: any T1 aggregate-soundness argument must add an explicit tie between the two fields, and the two singleton fibers say exactly how much freedom that tie has to remove.",
+  "novelty": "No prior pq-theory work touches this pinned structure: fresh dedup 2026-12-16 over all 1928 pq-theory PR titles (363 open, 508 merged), 480 credited submission slugs on research, and 478 indexed pq-theory bricks (bricks.json generated 2026-12-16T01:52:31Z) gives 0 hits for verifyAggregates, XMSSChecks, acceptAll, rejectAll and aggregate-check independence; GitHub code search in MuncleUscles/pq-theory for verifyAggregates, XMSSChecks, acceptAll and the slug also returns 0. Closest neighbours measure different objects: open #1749 is a serialization fiber (byte encodings of keys/signatures), not a verdict-function fiber; open #1498 is SLH-DSA batch-verification minimax, a different scheme and a sampling bound; our reserve #1784 bounds signer-state bits for reuse-free signing; open #1680 bounds traversal-stack storage. None states that the two EthLib check fields vary independently with singleton fibers, or that both mixed accept/reject extremes occur. The upstream EthLib file documents the absence of a tie in prose; the new content is the exact two-sided formal frontier: both fibers are singletons for arbitrary replacement verdict functions, plus the pinned acceptAll/rejectAll dichotomy and both mixed extremes, which together delimit precisely what an aggregate-soundness tie must add.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1749",
+      "relationship": "Open leanXMSS serialization exact fiber: public-key/signature byte encodings have no malleable re-encoding. A fiber of an encoding map, not of the XMSSChecks verdict-function projections; it does not address aggregate versus per-key acceptance."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1498",
+      "relationship": "Open SLH-DSA batch verification exact minimax frontier. Batch sampling soundness for a different scheme; no statement about EthLib XMSSChecks fields or their independence."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1784",
+      "relationship": "Our cap-closed reserve: exact signer-state frontier min(2^s,2^h) anchored in EthLib XMSSLeafCounter. Signer state size, not verifier check structure; different EthLib module (Leaves versus Checks)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1680",
+      "relationship": "Open leanXMSS traversal-stack storage frontier. Working storage during signing, not the specification gap between aggregate and per-key verification verdicts."
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS strong unforgeability: exact aggregate-check versus per-key-check independence frontier for pinned EthLib XMSSChecks",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Xmss/Checks.lean",
+        "title": "EthLib Xmss.Checks (pinned 7e6e4b91): XMSSChecks, XMSSAggregateStatement, acceptAll, rejectAll",
+        "relationship": "Pinned upstream definition of the leanXMSS per-key and aggregate checks. Its prose notes the structure does not tie verifyAggregates to verify; the artifact anchors to these declarations and proves the exact singleton-fiber independence and both mixed extremes, which are not stated there.",
+        "priority_evidence": "Upstream file defines the structure and the acceptAll/rejectAll constants only; no fiber, independence or dichotomy theorem.",
+        "authors": [
+          "ethereum/EthLib contributors"
+        ]
+      }
+    ],
+    "discovery_basis": "Dedup 2026-12-16 fresh against all 1928 pq-theory PR titles (363 open, 508 merged), 480 credited submission slugs on the research branch, 478 indexed pq-theory bricks (ethpq.org/bricks.json generated 2026-12-16T01:52:31Z), and GitHub code search in MuncleUscles/pq-theory: verifyAggregates/XMSSChecks/acceptAll/rejectAll/aggregate-check-independence all 0 hits in every index. Closest prior #1749/#1498/#1784/#1680 disclosed in prior_art. Search limits: PR titles and head refs, credited slugs, bricks index and code search; unmerged work using none of those terms could exist."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-xmss-aggregate-check-independence-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-xmss-aggregate-check-independence-exact.json --lean. Locally verified with Lean 4.36.0 --trust=0 importing EthLib.Cryptography.Xmss.Checks only; #print axioms Contribution.result reports no axioms; no sorry/native_decide/bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2E7A105ECFF46912E9f2eDB947c0d16fDe86C54F",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after dedup against all pq-theory PR titles, credited slugs, bricks and code search; identified the untied aggregate/per-key fields of pinned EthLib XMSSChecks as an uncovered exact-specification gap on Summit T1; proved both singleton fibers, the pinned acceptAll/rejectAll dichotomy and both mixed extremes in Lean; verified locally with --trust=0 and #print axioms (no axioms). AI-assisted."
+  },
+  "limitations": "Scope is the specification structure itself: the result shows the two verdict fields of XMSSChecks are independent as defined, so it is a frontier on what aggregate acceptance can imply without an added tie, not a soundness proof for any concrete leanVM aggregate verifier. A concrete instantiation that ties verifyAggregates to verify (for example a claim-set construction) is outside the pinned Checks structure and is exactly the extra hypothesis this frontier shows to be necessary. No QROM bound is claimed."
+}
