@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact leanXMSS signer-state frontier - s-bit state signs at most min(2^s,2^h) leaves reuse-free, sharp, full lifetime iff s>=h (formal)",
+  "claim": "Exact state-size frontier for deterministic stateful leanXMSS signing on Summit T1, where leaf reuse destroys one-time-key security. Model: a signer with finite state type sigma, leaf map l : sigma -> Fin (2^h) and message-independent state update d : sigma -> sigma (the leanXMSS counter discipline) opens leaf l(d^[t] sigma0) at signing t; ReuseFree N means the first N opened leaves are pairwise distinct. Selected theorem Contribution.result proves, with 0 hypotheses beyond finiteness: (1) upper frontier: ReuseFree N implies N <= Fintype.card sigma and N <= 2^h, because reuse-free signings also visit pairwise distinct states; hence an s-bit state (card sigma = 2^s) signs at most min(2^s, 2^h) leaves without reuse; (2) sharpness: for every s,h the counter signer on Fin (2^s) (state i opens leaf i mod 2^h, then advances i+1 mod 2^s) is reuse-free for exactly min(2^s,2^h) signings, so the bound is attained at every parameter; (3) extremal classification: reuse-free for Fintype.card sigma signings iff the state orbit is surjective (covers every state) and the leaf map is injective, so extremal signers are exactly covering-orbit counters with injective leaf labelling, and the next signing necessarily reuses a leaf; (4) full-lifetime dichotomy: an s-bit-state signer can sign the whole 2^h-leaf lifetime reuse-free iff h <= s, so h bits of signer state are necessary and sufficient (32 bits for leanXMSS height 32); (5) anchor to pinned EthLib (7e6e4b91): for EthLib.Cryptography.Xmss.XMSSLeafCounter c with c.nextLeafIndex.toNat < 2^32, EthLib.Cryptography.Xmss.getNextXmssLeafIndex c = .ok (c.nextLeafIndex, next) with next.nextLeafIndex.toNat = c.nextLeafIndex.toNat + 1, i.e. the upstream counter realizes the extremal increment inside the lifetime and fails rather than wraps at overflow.",
+  "novelty": "Closest prior work measures different resources. Open #1680 is online traversal-stack storage (tree nodes held while signing, merges = t - storage), #905/#1289 are canopy/BDS node storage and hash work; none bounds the signer's persistent state bits against reuse-free lifetime. Open #1665 puncturable cover and open #1544 revocation cover count dyadic subtree covers anchored in the same EthLib counter, not state cardinality. Closed #1172 index-reuse treats rollback/clone/reservation of a given counter, assuming the counter exists; it does not prove h bits are necessary. Closed #1295 leaf-reuse counts forgeable codewords after reuse has happened; here the frontier is before reuse: exactly how many signings any s-bit state can keep reuse-free, with extremal classification. Open #1772 hypertree index digits decompose a given index across layers. The new content is the two-sided min(2^s,2^h) frontier for arbitrary deterministic message-independent-update signers, the covering-orbit/injective-leaf extremal iff, the h<=s full-lifetime dichotomy, and the pinned EthLib counter draw as the extremal increment. Dedup 2026-12-16 fresh: 1788 pq-theory PR titles (412 open, 468 merged) - signer-state/state-size 0 hits; 439 credited submission slugs on research - signer/storage/rollback/clone/reservation/puncturable 0, counter hits are counterexample slugs only; live pnp bricks queries (signer state, XMSSLeafCounter: 0 matches among 437 indexed pq-theory bricks); GitHub code search signer-state/SignerState/state-size frontier in pq-theory: 0.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1680",
+      "relationship": "Open traversal-stack storage frontier: tree nodes stored during online signing and merge count. That is working storage of authentication nodes, not persistent signer-state cardinality versus reuse-free lifetime; no min(2^s,2^h) bound or extremal signer classification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1665",
+      "relationship": "Open puncturable signing-key cover frontier anchored in EthLib XMSSLeafCounter: dyadic covers of remaining leaves after puncturing. Cover size, not the necessary and sufficient signer-state bits for reuse-free signing."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1172",
+      "relationship": "Closed stateful index-reuse frontier: rollback iff, clone overlap and reservation waste for an existing counter. It assumes counter state is available and studies its misuse; it does not bound signings by state cardinality or classify extremal signers."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1295",
+      "relationship": "Closed leaf-reuse frontier: forgeable WOTS+C codeword box above the meet after a leaf is reused. Post-reuse forgery count, whereas the present result is the pre-reuse frontier: how many signings an s-bit state can keep distinct and when full lifetime is possible."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1772",
+      "relationship": "Open XMSS^MT hypertree index frontier: layer digits, subtree blocks and carry for a given leaf index. Index decomposition, not a state-size lower/upper bound for deterministic signers."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/905",
+      "relationship": "Closed Merkle canopy storage frontier: stored canopy nodes and recomputation. Node storage for authentication paths, not signer-state bits or leaf-reuse capacity."
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS strong unforgeability: exact signer-state size frontier for reuse-free stateful signing",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Xmss/Leaves.lean",
+        "title": "EthLib Xmss.Leaves (pinned 7e6e4b91): XMSSLeafCounter and getNextXmssLeafIndex",
+        "relationship": "Pinned upstream definition of the leanXMSS leaf counter: a counter above every signed leaf, drawn once per signing, failing rather than wrapping. The artifact anchors to this declaration and proves its increment law below 2^32; the state-size frontier itself is not stated there.",
+        "priority_evidence": "Upstream file defines the counter and draw only; no cardinality frontier, extremal classification or h<=s dichotomy.",
+        "authors": [
+          "ethereum/EthLib contributors"
+        ]
+      }
+    ],
+    "discovery_basis": "Dedup 2026-12-16 fresh against 1788 pq-theory PR titles (412 open, 468 merged), 439 credited submission slugs on the research branch, live pnp bricks queries (signer state / XMSSLeafCounter: 0 of 437 indexed bricks) and GitHub code search (signer-state, SignerState, state-size frontier: 0). Closest prior #1680/#1665/#1172/#1295/#1772/#905 disclosed in prior_art with differences. Search limits: PR titles, credited slugs, bricks index and code search; unmerged work without those keywords could exist."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-xmss-signer-state-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-xmss-signer-state-exact-frontier.json --lean. Locally verified with Lean 4.36.0 --trust=0 importing EthLib.Cryptography.Xmss.Leaves, Mathlib.Data.Fintype.Card, Mathlib.Data.Fintype.EquivFin and Mathlib.Algebra.Order.GroupWithZero.Basic; #print axioms Contribution.result = [propext, Classical.choice, Quot.sound]; no sorry/native_decide/bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2E7A105ECFF46912E9f2eDB947c0d16fDe86C54F",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after dedup against open/closed PR titles, credited slugs, bricks and code search; derived the min(2^s,2^h) signer-state frontier, covering-orbit/injective-leaf extremal classification and h<=s full-lifetime dichotomy for deterministic message-independent-update signers; formalized in Lean anchored to pinned EthLib XMSSLeafCounter/getNextXmssLeafIndex increment law; verified locally with --trust=0 and #print axioms. AI-assisted."
+  },
+  "limitations": "Model scope: deterministic signers whose leaf choice and state update depend only on the current state (the leanXMSS counter discipline); message-dependent leaf selection, randomized signing and stateless derivation from a seed are outside the model and can trade state for computation or randomness. The frontier counts reuse-free signings, not forgery probability after reuse (that is the leaf-reuse box of prior work), and the EthLib anchor proves the counter increment below the 2^32 lifetime, not the full QROM strong-unforgeability statement of Summit T1."
+}
