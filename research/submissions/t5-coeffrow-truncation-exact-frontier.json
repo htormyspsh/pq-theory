@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact coefficient-row truncation frontier - width keeps Y-support below width, reconstruction iff support bound (formal)",
+  "claim": "Exact frontier for the pinned CompPoly@ab99722 coefficient-row conversion (CompPoly.CBivariate.toCoeffRow / ofCoeffRow / weightedDegreeShift), the row truncation used by Guruswami-Sudan interpolation on Summit T5. For every field, widths, bivariate polynomial Q, coefficient row and Lee weight w, with 0 extra hypotheses: (1) coeff (ofCoeffRow (toCoeffRow width Q)) i j = if j < width then coeff Q i j else 0 exactly; (2) ofCoeffRow (toCoeffRow width Q) = Q iff every Y-support index of Q is < width; (3) toCoeffRow width (ofCoeffRow row) has size exactly width and entry j exactly if j < width then row.getD j 0 else 0, and at width = row.size it reconstructs row exactly; (4) absorption: for width <= width', truncating the width'-truncation at width equals the width-truncation; (5) weightedDegreeShift w width has size exactly width and entry j exactly if j < width then j*w else 0. Truncation therefore loses exactly the Y-rows at or above the width and nothing else.",
+  "novelty": "Dedup 2026-12-19 fresh: pq-theory research tree 573 credited slugs (coeffrow 0 hits; truncation only unrelated qrom-truncation-only-gap); GitHub PR search in pq-theory toCoeffRow/ofCoeffRow/weightedDegreeShift/coeffrow-truncation/t5_coeffrow all 0; live pnp bricks pq-theory symbol queries for toCoeffRow/ofCoeffRow/weightedDegreeShift/natWeightedDegree 0 matches among 567 indexed bricks. Closest prior work distinguished in prior_art: credited bivariate/interpolation results do not characterize this row truncation; upstream proves only size, coefficient preservation below width, vanishing above row size, and weighted-degree transfer, not the reconstruction iff, absorption, or exact entry frontier.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/CompPoly/blob/ab99722d732540d50314d07589c202266ed0b845/CompPoly/Bivariate/CoeffRows.lean",
+      "relationship": "Pinned upstream toCoeffRow/ofCoeffRow/weightedDegreeShift definitions anchored in the root statement; file verified byte-identical between local checkout and pin ab99722. Upstream theorems cover size, coeff preservation/vanishing and rowShiftedDegree transfer; no reconstruction-iff-support, absorption, or exact round-trip entry frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/polishchuk-spielman-bivariate-divisibility.json",
+      "relationship": "Credited bivariate divisibility result for Polishchuk-Spielman decoding; different object, no coefficient-row truncation specification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-guruswami-sudan-multiplicity-interpolation-budget.json",
+      "relationship": "Credited GS multiplicity interpolation budget; bounds parameters, does not characterize toCoeffRow/ofCoeffRow truncation or reconstruction."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/qrom-truncation-only-gap.json",
+      "relationship": "Credited QROM truncation gap on Summit T1 hash truncation; unrelated variable and library, no bivariate coefficient rows."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps and list decoding: exact Guruswami-Sudan coefficient-row truncation frontier",
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Dedup 2026-12-19 against 573 credited pq-theory slugs, GitHub PR search (toCoeffRow/ofCoeffRow/weightedDegreeShift 0 hits), and live pnp bricks queries (0 matches / 567 indexed). Wave2 policy libraries ArkLib/VCVio/QuantumFoundations/PolyFun/CompPoly; CompPoly CoeffRows.lean at pin ab99722 verified byte-identical to local source before proving; lean --trust=0 exit 0.",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/CompPoly/blob/ab99722d732540d50314d07589c202266ed0b845/CompPoly/Bivariate/CoeffRows.lean",
+        "title": "CompPoly Bivariate CoeffRows (pinned ab99722): ofCoeffRow, toCoeffRow, weightedDegreeShift",
+        "authors": [
+          "Verified-zkEVM/CompPoly contributors"
+        ],
+        "relationship": "Pinned upstream definitions anchored in the root statement; byte-identical local/pin.",
+        "priority_evidence": "Upstream file proves toCoeffRow_size, coeff_ofCoeffRow_of_lt/of_size_le and weighted-degree transfer only; no reconstruction iff, absorption, or exact entry/shift frontier."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-coeffrow-truncation-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-coeffrow-truncation-exact-frontier.json --lean. Locally verified with Lean 4.36.0 --trust=0 importing CompPoly.Bivariate.CoeffRows; #print axioms Contribution.t5_coeffrow_truncation_exact_frontier = [propext, Classical.choice, Quot.sound]; no sorry/native_decide/bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2E7A105ECFF46912E9f2eDB947c0d16fDe86C54F",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the Wave2 T5 target after dedup against credited slugs, PR search and bricks; derived the exact coefficient truncation law, reconstruction-iff-Y-support frontier, round-trip entries, absorption and Lee shift specification; formalized in Lean anchored to pinned CompPoly toCoeffRow/ofCoeffRow/weightedDegreeShift; verified locally with --trust=0 and #print axioms. AI-assisted."
+  },
+  "limitations": "This is the exact specification of pinned coefficient-row truncation, not an interpolation correctness or list-size bound: it shows truncation loses exactly Y-rows at or above the width and when reconstruction is lossless, but does not prove approximant-basis correctness, multiplicity bounds, or proximity-gap/MCA statements."
+}
