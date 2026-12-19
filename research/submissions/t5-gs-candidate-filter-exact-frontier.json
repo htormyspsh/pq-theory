@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact Guruswami-Sudan candidate-filter frontier - matching/mismatch partition, radius iff agreement bound, filtered core iff core plus bound (formal)",
+  "claim": "Exact frontier for the pinned CompPoly@ab99722 Guruswami-Sudan candidate filter (CompPoly.GuruswamiSudan.matchingPointCount / candidateMismatchCount / passesCandidateDistance / gsFilteredCore), the radius filter applied to algebraic GS core candidates on Summit T5 Reed-Solomon proximity/list decoding. For every field, packed point array, candidate polynomial, radius and GS contexts/params, with 0 extra hypotheses: (1) matchingPointCount + candidateMismatchCount = points.size exactly; (2) passesCandidateDistance = true iff candidateMismatchCount <= radius, equivalently iff points.size <= matchingPointCount + radius; (3) passesCandidateDistance = false iff radius < candidateMismatchCount (first-failure precedence, no third state); (4) candidateMismatchCount = 0 iff the candidate agrees at every packed point, equivalently matchingPointCount = points.size iff agreement everywhere; (5) points.size <= radius always passes; (6) membership in gsFilteredCore is exactly membership in gsCore plus candidateMismatchCount <= radius. The radius test therefore loses no candidate within the exact agreement bound and admits none outside it.",
+  "novelty": "Dedup 2026-12-19 fresh: pq-theory research tree 573 credited slugs (gs-/candidate 0 hits; only rs-guruswami-sudan multiplicity interpolation slugs, different objects); GitHub PR search in pq-theory candidateMismatchCount/matchingPointCount/passesCandidateDistance/gsFilteredCore/gs-candidate-filter/t5_gs_candidate_filter all 0; live pnp bricks pq-theory symbol queries for the four pinned names 0 matches among 567 indexed bricks. Closest prior work distinguished in prior_art: credited GS multiplicity/interpolation-budget results bound interpolation parameters, not the packed-point candidate filter; no prior result characterizes this filter's radius test, zero-mismatch boundary, or filtered-core membership.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/CompPoly/blob/ab99722d732540d50314d07589c202266ed0b845/CompPoly/Bivariate/GuruswamiSudan/Filter.lean",
+      "relationship": "Pinned upstream matchingPointCount/candidateMismatchCount/passesCandidateDistance/gsFilteredCore definitions anchored in the root statement; file verified byte-identical between local checkout and pin ab99722. Upstream states no partition, radius-iff, zero-mismatch, or filtered-core membership frontier there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-guruswami-sudan-every-multiplicity-up-to-johnson-radius.json",
+      "relationship": "Credited GS multiplicity-up-to-Johnson-radius result: interpolation multiplicity budget. Different variable (multiplicity/radius regime), does not mention the packed-point candidate filter functions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-guruswami-sudan-multiplicity-interpolation-budget.json",
+      "relationship": "Credited GS multiplicity interpolation budget. Bounds interpolation cost/parameters; no exact specification of candidateMismatchCount, passesCandidateDistance, or gsFilteredCore membership."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-filtered-interleaved-list.json",
+      "relationship": "Credited filtered interleaved list result on a different decoding object; not the CompPoly GS packed-point filter and no radius/agreement dichotomy for it."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps and list decoding: exact Guruswami-Sudan candidate-filter frontier",
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Dedup 2026-12-19 against 573 credited pq-theory slugs, GitHub PR search (four pinned names 0 hits), and live pnp bricks queries (0 matches / 567 indexed). Wave2 policy libraries ArkLib/VCVio/QuantumFoundations/PolyFun/CompPoly; CompPoly Filter.lean and Core.lean at pin ab99722 verified byte-identical to local source before proving; local Mathlib oleans completed via lake build, then lean --trust=0 exit 0.",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/CompPoly/blob/ab99722d732540d50314d07589c202266ed0b845/CompPoly/Bivariate/GuruswamiSudan/Filter.lean",
+        "title": "CompPoly GuruswamiSudan Filter (pinned ab99722): candidateMismatchCount, matchingPointCount, passesCandidateDistance, gsFilteredCore",
+        "authors": [
+          "Verified-zkEVM/CompPoly contributors"
+        ],
+        "relationship": "Pinned upstream definitions anchored in the root statement; byte-identical local/pin.",
+        "priority_evidence": "Upstream file is 53 lines: four definitions, no theorems; no partition/radius-iff/zero-mismatch/filtered-core frontier stated."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-gs-candidate-filter-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-gs-candidate-filter-exact-frontier.json --lean. Locally verified with Lean 4.36.0 --trust=0 importing CompPoly.Bivariate.GuruswamiSudan.Filter; #print axioms Contribution.t5_gs_candidate_filter_exact_frontier = [propext, Classical.choice, Quot.sound]; no sorry/native_decide/bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2E7A105ECFF46912E9f2eDB947c0d16fDe86C54F",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the Wave2 T5 target after dedup against credited slugs, PR search and bricks; derived the exact matching/mismatch partition, radius/agreement iff dichotomy, zero-mismatch boundary and filtered-core membership frontier; formalized in Lean anchored to pinned CompPoly candidateMismatchCount/matchingPointCount/passesCandidateDistance/gsFilteredCore; verified locally with --trust=0 and #print axioms. AI-assisted."
+  },
+  "limitations": "This is the exact specification of the pinned candidate filter, not a Guruswami-Sudan list-size or Johnson-radius bound: it shows the filter keeps exactly the core candidates within the mismatch radius and characterizes the zero-mismatch boundary, but does not bound how many candidates gsCore produces or prove proximity-gap/MCA statements."
+}
