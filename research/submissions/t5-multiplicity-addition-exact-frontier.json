@@ -1,0 +1,42 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact multiplicity-addition frontier - sum and difference keep min multiplicity, one-step boundary iff, first-failure dichotomy (formal)",
+  "claim": "Exact frontier for the pinned CompPoly@ab99722 bivariate multiplicity predicate CBivariate.hasMultiplicity (Taylor-shift coefficient vanishing, the Guruswami-Sudan interpolation multiplicity condition) over a commutative ring: (1) hasMultiplicity P r and hasMultiplicity Q s imply hasMultiplicity (P+Q) (min r s); (2) the same for P-Q; (3) the zero polynomial has every multiplicity; (4) hasMultiplicity Q (r+1) iff hasMultiplicity Q r and every shifted coefficient of total degree exactly r vanishes; (5) first-failure dichotomy: from hasMultiplicity Q r, either hasMultiplicity Q (r+1) or some shifted coefficient of total degree exactly r is nonzero, and the two alternatives are exclusive. No extra hypotheses beyond the pinned typeclass assumptions.",
+  "novelty": "Dedup 2026-12-19 fresh: GitHub PR search in pq-theory for hasMultiplicity and checkMultiplicity both 0 hits; research tree multiplicity slugs are rs-guruswami-sudan interpolation-budget / every-multiplicity-up-to-johnson, qrom-collision-multiplicity-hierarchy, logup-lookup and t5-multiplicity2 census, different objects. Upstream Deriv.lean proves only hasMultiplicity_zero, hasMultiplicity_succ monotonicity, one-iff and check-iff; addition/difference min-multiplicity and the first-failure boundary dichotomy are not upstream.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/CompPoly/blob/ab99722d732540d50314d07589c202266ed0b845/CompPoly/Bivariate/Deriv.lean",
+      "relationship": "Pinned upstream hasMultiplicity/shiftC/coeff definitions and shiftC_add; this bundle proves the addition/difference min-multiplicity frontier and first-failure dichotomy on top, not a restatement of upstream zero/succ/one-iff lemmas."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps and list decoding: exact Guruswami-Sudan interpolation multiplicity frontier",
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Dedup 2026-12-19 against pq-theory PR search (hasMultiplicity/checkMultiplicity 0 hits) and research-tree multiplicity slugs (different objects). Wave2 policy libraries CompPoly@ab99722d.",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/CompPoly/blob/ab99722d732540d50314d07589c202266ed0b845/CompPoly/Bivariate/Deriv.lean",
+        "title": "CompPoly Bivariate Deriv (pinned ab99722): hasMultiplicity, shiftC, coeff",
+        "authors": [
+          "Verified-zkEVM/CompPoly contributors"
+        ],
+        "relationship": "Pinned upstream definitions anchored in the root statement; byte-identical local/pin.",
+        "priority_evidence": "Upstream Deriv.lean proves hasMultiplicity_zero/succ/one-iff/check-iff only; no addition/difference min-multiplicity or first-failure dichotomy stated."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-multiplicity-addition-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-multiplicity-addition-exact-frontier.json --lean. Locally: lean 4.36 --trust=0 exit0, axioms [propext, Classical.choice, Quot.sound], precheck PASS."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2E7A105ECFF46912E9f2eDB947c0d16fDe86C54F",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the Wave2 T5 multiplicity target after dedup; derived the exact addition/difference and first-failure frontier; proved in Lean 4.36 with clean axioms."
+  },
+  "limitations": "Exact specification of the pinned multiplicity predicate under addition/difference and one-step boundary; not a Guruswami-Sudan list-size or Johnson-radius bound."
+}
