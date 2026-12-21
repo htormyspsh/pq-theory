@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact labelled-path recovery frontier - Merkle pathLog determines leaf, root and path iff node encoding is fiber-injective (formal)",
+  "claim": "Exact recovery frontier for the pinned VCVio labelled Merkle path log MerkleTreeHashing.pathLog (the prescribed node checks plus leaf check of a labelled opening, Summit T1 Merkle extractability): for a node encoding node : Y x Y -> X, the following are equivalent. (1) For every skeleton, leaf index, leaf inputs, root labels and labelled paths, equality of the two pathLogs implies equality of the leaf input, the root label and the whole labelled path. (2) node is injective on pairs sharing a first component, and injective on pairs sharing a second component. Full injectivity of node is therefore not necessary: a collision between pairs differing in both components is separated by the child label recorded in the next prescribed check, whereas a collision inside either fiber already defeats recovery at depth one (left step for the first fiber, right step for the second). No extra hypotheses.",
+  "novelty": "Dedup 2026-12-20 fresh: GitHub PR search in pq-theory for pathLog, readPath, LabelledPath, MerkleTreeHashing and treeLog all 0 hits; pnp bricks (601 indexed pq-theory bricks) query and symbol search for pathLog 0 matches; research-branch submission slugs (610) contain no pathlog/labelled slug, and the 11 merkle slugs are path-binding, multi-extractable counterexample, tagged/salted binding and decoder results, different objects. Upstream LabelledPath.lean proves length_pathLog, readPath_siblings, pathLog_subset_treeLog and consistency/extraction existence, but no recovery/uniqueness characterization of pathLog and no fiber-injectivity frontier.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/LabelledPath.lean",
+      "relationship": "Pinned upstream readPath/pathLog/treeLog definitions and length/subset/consistency lemmas anchored in the root statement; this bundle proves the exact iff recovery frontier for pathLog on top, not a restatement of upstream existence or subset results."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2343",
+      "relationship": "Own earlier level-Merkle tweak-locality frontier (tweakAt agreement on attained depths determines built tree and putative roots); different function (buildMerkleTreeLevel/getPutativeRootLevel) and different question (tweak locality, not prescribed-check log recovery or node-encoding fiber injectivity)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2605",
+      "relationship": "Open antichain hash-chain extraction frontier (comparable accepted digits escape); hash-chain first-merge extraction, not Merkle labelled-path prescribed checks or pathLog uniqueness."
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS strong unforgeability: exact labelled Merkle path recovery / extractability frontier",
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Dedup 2026-12-20 against pq-theory PR search (pathLog/readPath/LabelledPath/MerkleTreeHashing/treeLog 0 hits), pnp bricks (601 indexed, 0 matches) and research-branch submission slugs (610, no pathlog/labelled slug). Wave2 policy library VCVio@27feb655.",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/LabelledPath.lean",
+        "title": "VCVio MerkleTree LabelledPath (pinned 27feb655): readPath, pathLog, treeLog",
+        "authors": [
+          "Verified-zkEVM/VCVio contributors"
+        ],
+        "relationship": "Pinned upstream definitions anchored in the root statement.",
+        "priority_evidence": "Upstream LabelledPath.lean proves length_pathLog, readPath_siblings, pathLog_subset_treeLog and consistency/extraction existence only; no pathLog recovery characterization or fiber-injectivity frontier stated."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-labelled-pathlog-recovery-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-labelled-pathlog-recovery-exact-frontier.json --lean. Locally: lean 4.36 --trust=0 exit0, axioms [propext, Classical.choice, Quot.sound], precheck PASS."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2E7A105ECFF46912E9f2eDB947c0d16fDe86C54F",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the Wave2 T1 labelled-path target after dedup; derived the exact fiber-injectivity recovery frontier (sufficiency by induction on the leaf index, necessity by depth-one left/right counterexamples); proved in Lean 4.36 with clean axioms."
+  },
+  "limitations": "Exact specification of when the abstract prescribed-check pathLog determines its labelled opening; fiber injectivity of the node encoding is characterized, not assumed away, and no QROM bound, collision-resistance or concrete leanXMSS security claim is made."
+}
