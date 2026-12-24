@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact salted Merkle checkOn acceptance frontier - domain match plus every prescribed leaf-log check agrees (formal)",
+  "claim": "Exact acceptance frontier for the pinned VCVio salted Merkle verifier check SaltedMerkle.checkOn against a partial oracle table D (Summit T1 salted Merkle multi-extractability): for every query encoding enc, depth d, root rt, answer vector ans and proof pf, checkOn enc d D rt ans pf = true if and only if (1) pf answers exactly the positions ans answers, i.e. (pf i).isSome = (ans i).isSome for every leaf position i, and (2) for every opened position i with ans i = some a and pf i = some pp, every prescribed check q in the leaf log SaltedMerkle.leafLog enc rt i a pp agrees with the table, D q.1 = some q.2. A domain mismatch therefore rejects before any oracle check is consulted, and deduplication of the prescribed log across positions neither creates nor removes an acceptance obligation. No extra hypotheses.",
+  "novelty": "Dedup 2026-12-24 fresh: GitHub PR search in pq-theory for checkOn, leafLog, entryLog, agreesWith, the slug and the theorem name all 0 hits; pnp bricks (745 indexed pq-theory bricks) symbol search for checkOn/leafLog/entryLog 0 matches (the single SaltedMerkle brick is the #2242 multi-extractable error frontier, a different object); research-branch submission slugs (750) contain no checkon/check-on/leaflog/entrylog/agreeswith/nonadaptive slug, and the 3 salted slugs are the multi-extractable error frontier, salted revocation recording and adaptive salted edge optimum, none of which characterizes checkOn acceptance. Upstream Salted/Defs.lean proves length bounds, pairs_opening and perfect completeness for honest openings, but no acceptance iff for checkOn against an arbitrary partial table and arbitrary proof/answer pair.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Salted/Defs.lean",
+      "relationship": "Pinned upstream SaltedMerkle.checkOn/pairs/entryLog/leafLog definitions anchored in the root statement; upstream proves honest-opening completeness (pairs_opening, perfectlyComplete) and log length bounds only, not the exact acceptance characterization for arbitrary ans/pf/D proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2242",
+      "relationship": "Credited salted Merkle multi-extractable error frontier (offline branch switch and error budgets for SaltedMerkle.merkleErrors); probabilistic error accounting, not the deterministic checkOn acceptance frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3418",
+      "relationship": "Own earlier labelled-path recovery frontier (pathLog determines leaf/root/path iff node encoding is fiber-injective); different function (MerkleTreeHashing.pathLog recovery) and different question (uniqueness of openings, not salted verifier acceptance against a partial table)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3369",
+      "relationship": "Open payload-hiding result for the salted Merkle vector commitment; hiding notion, not checkOn acceptance."
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS strong unforgeability: exact salted Merkle verifier acceptance / prescribed-check frontier",
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Dedup 2026-12-24 against pq-theory PR search (checkOn/leafLog/entryLog/agreesWith/slug/theorem name 0 hits), pnp bricks (745 indexed, checkOn/leafLog/entryLog 0 matches) and research-branch submission slugs (750, no checkon slug). Wave2 policy library VCVio@27feb655; pinned Salted/Defs.lean definitions verified identical to the locally compiled copy except unrelated simulateQ notation.",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Salted/Defs.lean",
+        "title": "VCVio Salted Merkle Defs (pinned 27feb655): checkOn, pairs, entryLog, leafLog",
+        "authors": [
+          "Verified-zkEVM/VCVio contributors"
+        ],
+        "relationship": "Pinned upstream definitions anchored in the root statement.",
+        "priority_evidence": "Upstream Salted/Defs.lean proves length_leafLog, length_pairs_le, pairs_opening and perfectlyComplete only; no checkOn acceptance iff stated."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-salted-merkle-checkon-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-salted-merkle-checkon-exact-frontier.json --lean. Locally: lean 4.36 --trust=0 exit0, axioms [propext, Classical.choice, Quot.sound], precheck PASS."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2E7A105ECFF46912E9f2eDB947c0d16fDe86C54F",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the Wave2 T1 salted Merkle checkOn target after dedup; derived the exact acceptance frontier (domain match plus per-position prescribed leaf-log agreement, deduplication-neutral); proved in Lean 4.36 with clean axioms."
+  },
+  "limitations": "Exact specification of when the abstract salted Merkle checkOn accepts against a partial table; no extraction, hiding, collision-resistance or concrete leanXMSS security claim is made."
+}
