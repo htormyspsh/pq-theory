@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact vector-commitment completeness frontier - pointwise iff every oracle distribution, deterministic iff general (formal)",
+  "claim": "Exact completeness frontier for pinned VCVio vector commitments (Summit T1 multi-extractability underlying vector-commitment interface, Chiesa-Di-Hu-Zheng Def 3.7): for every general scheme vc and deterministic scheme dvc, (1) vc.PerfectlyCompleteForAll, perfect completeness against every fixed oracle function, holds if and only if vc is perfectly complete against every probability distribution on oracle functions (discrete measurable structure on the function space); the forward direction is the upstream sufficient condition, and the reverse is sharp: a single fixed function with a rejecting honest outcome defeats completeness for the Dirac distribution at that function, so no weaker pointwise hypothesis can give completeness for all distributions. (2) dvc.PerfectlyComplete, pointwise completeness of a deterministic scheme, holds if and only if its embedding dvc.toVectorCommitment into the general interface is perfectly complete against every fixed function; upstream proves only the forward direction, and the reverse identifies every rejecting deterministic outcome as an honest outcome of the general form. Together the pointwise, distributional and deterministic formulations of perfect completeness are exactly equivalent, with no completeness lost or gained between them.",
+  "novelty": "Checked 2026-12-26: credited research tree 895 submission slugs at canonical 191249ea, no vector-commitment, perfectly-complete, completeness-exact or vc-completeness slug; pnp bricks live index 887 on this track, symbol search PerfectlyComplete, PerfectlyCompleteForAll and completenessProb all 0 matches; open+closed PR search in pq-theory for PerfectlyComplete, PerfectlyCompleteForAll, completenessProb, completenessExp and the theorem name all 0 hits (the slug search returns only an unrelated EthLib IPA folding PR). Upstream VectorCommitment/Completeness.lean proves PerfectlyCompleteForAll.perfectlyComplete (pointwise implies distributional), perfectlyComplete_iff (distributional completeness iff almost-everywhere pointwise acceptance for a fixed distribution) and DetVectorCommitment.PerfectlyComplete.perfectlyCompleteForAll, but neither converse: it does not show pointwise completeness is necessary for completeness against all distributions, nor that deterministic completeness is equivalent to completeness of the embedded general scheme. Those two exact converses are proved here, the first by the Dirac distribution at a single oracle function.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/VectorCommitment/Completeness.lean",
+      "relationship": "Pinned upstream completeness definitions and one-directional results anchored in the root statement (file blob c898f17cdfb3 identical to the locally compiled copy): PerfectlyCompleteForAll.perfectlyComplete, perfectlyComplete_iff for a fixed distribution, and DetVectorCommitment.PerfectlyComplete.perfectlyCompleteForAll. No all-distributions converse and no deterministic-embedding converse is stated upstream."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3369",
+      "relationship": "Open payload hiding for the salted Merkle vector commitment instance. Different property (hiding advantage of a concrete scheme) and different object; this contribution is the exact equivalence of the completeness formulations for every abstract scheme."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3373",
+      "relationship": "Open position binding of the unsalted Merkle vector commitment instance. Binding of a concrete scheme, not completeness of the abstract interface; no overlap in statement."
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS / multi-extractable vector commitments: exact perfect-completeness frontier of the pinned VCVio vector-commitment interface",
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Duplicate check 2026-12-26: 895 credited slugs at canonical 191249ea (no vector-commitment/completeness slug), live bricks 887 (PerfectlyComplete/PerfectlyCompleteForAll/completenessProb 0), PR search PerfectlyComplete/PerfectlyCompleteForAll/completenessProb/completenessExp/theorem name 0. Wave2 policy library VCVio@27feb655; pinned Completeness.lean blob c898f17cdfb3 identical to locally compiled copy, VectorCommitment/Basic.lean anchored declarations unchanged apart from fixedOracleImpl notation.",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/VectorCommitment/Completeness.lean",
+        "title": "VCVio vector-commitment completeness (pinned 27feb655): PerfectlyComplete, PerfectlyCompleteForAll, DetVectorCommitment.PerfectlyComplete",
+        "authors": [
+          "Verified-zkEVM/VCVio contributors"
+        ],
+        "relationship": "Pinned upstream definitions anchored in the root statement.",
+        "priority_evidence": "Upstream proves only pointwise-to-distributional and deterministic-to-general directions; the two converses proved here are not stated."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-vector-commitment-completeness-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-vector-commitment-completeness-exact-frontier.json --lean. Locally: lean 4.36 --trust=0 exit0, axioms [propext, Classical.choice, Quot.sound], precheck PASS."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2E7A105ECFF46912E9f2eDB947c0d16fDe86C54F",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the Wave2 T1 vector-commitment completeness target after dedup; derived the exact frontier (pointwise completeness iff completeness against every oracle distribution via the Dirac distribution, and deterministic completeness iff completeness of the embedded general scheme); proved in Lean 4.36 with clean axioms."
+  },
+  "limitations": "Exact equivalence of completeness formulations only; no binding, hiding, extraction or concrete leanXMSS security claim is made. The distributional side uses the discrete measurable structure on the function space so that Dirac distributions at single oracle functions are included; for a fixed coarser distribution the upstream almost-everywhere characterization is the sharp statement."
+}
