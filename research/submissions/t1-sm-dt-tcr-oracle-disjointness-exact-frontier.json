@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact SM-DT-TCR oracle disjointness frontier - challenge and collection acceptance iff, cross-oracle rejection both ways (formal)",
+  "claim": "Exact oracle-disjointness frontier for the pinned VCVio SM-DT-TCR game (single-function distinct-tweak multi-target target-collision resistance for tweakable hashes, the SPHINCS+ game of Huelsing-Kudinov): for every problem, seed, tweak, message, challenge history, collection tweak list and collection query, (1) a challenge query is accepted with the hash answer and appended to the challenge history if and only if it is below the target cap and its tweak is fresh to both histories; (2) a collection query is accepted with the member evaluation and its tweak appended to the collection list if and only if its tweak is not reserved by the challenge history; (3) sequentially, after an accepted challenge query a collection query at the same tweak is rejected with the post-challenge state untouched, (4) after an accepted collection query a challenge query at the same tweak is rejected with the post-collection state untouched. Together the acceptance conditions are exact in both directions and no tweak can be spent on both oracles in either order.",
+  "novelty": "Checked 2026-12-26: credited research tree 950 submission slugs at canonical acd7ecfa, no sm-dt, smdt, disjointness or oracle-disjoint slug (tcr occurs only in two multi-target collision-resistance bounds for WOTS+C, tweak in three leanXMSS tweak-address results, none about the SM-DT-TCR oracles); pnp bricks live index 941 on this track, symbol search SM_DT_TCR, TweakFresh, collectionOracle and SM_DT_PRE all 0 matches; open+closed PR search in pq-theory for the slug, theorem name, SM_DT_TCR_challengeOracle and SM_DT_TCR_Problem all 0 hits. Upstream SMDTTCR.lean and Collection.lean prove only the one-directional single-step run lemmas (fresh accepted, reused/full/collection-clash rejected, collection fresh accepted and challenge-clash rejected); they do not state the acceptance if-and-only-ifs, nor the sequential cross-oracle rejection in either order. Those exact converses and compositions are proved here.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/HardnessAssumptions/TweakableHash/SMDTTCR.lean",
+      "relationship": "Pinned upstream SM-DT-TCR game anchored in the root statement (file blob 650de30e8a3e): SM_DT_TCR_Problem, SM_DT_TCR_challengeOracle and the one-directional run lemmas run_of_fresh, run_of_reused, run_of_full and run_of_collection_clash, whose signatures are identical in the locally compiled copy. No acceptance iff and no sequential cross-oracle statement is given upstream."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/HardnessAssumptions/TweakableHash/Collection.lean",
+      "relationship": "Pinned upstream collection oracle (file blob 2998b694ee1b): TweakReserved, TweakFresh, collectionOracle and its one-directional run lemmas run_of_fresh and run_of_challenge_clash, signatures identical locally. The collection acceptance iff and the two sequential compositions with the challenge oracle are not stated upstream."
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS / SPHINCS+ tweakable-hash security: exact SM-DT-TCR challenge/collection oracle disjointness frontier of the pinned VCVio game",
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Duplicate check 2026-12-26: 950 credited slugs at canonical acd7ecfa (no sm-dt/disjointness slug), live bricks 941 (SM_DT_TCR/TweakFresh/collectionOracle/SM_DT_PRE 0), PR search slug/theorem/SM_DT_TCR_challengeOracle/SM_DT_TCR_Problem 0. Wave2 policy library VCVio@27feb655; pinned SMDTTCR.lean blob 650de30e8a3e and Collection.lean blob 2998b694ee1b, anchored declaration signatures identical to the locally compiled copies (local Collection and SMDTTCR modules compiled directly, olean absent). Abandoned candidates after dedup: PartialVec conflict/join (closed PR #2860 same frontier), universal-hash AU/AXU (closed #2470), hash-forest evaluation (closed #2463), squeezeXof composition (closed #2276/#3264).",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/HardnessAssumptions/TweakableHash/SMDTTCR.lean",
+        "title": "VCVio SM-DT-TCR tweakable-hash game (pinned 27feb655): SM_DT_TCR_Problem, SM_DT_TCR_challengeOracle, collectionOracle, TweakFresh, TweakReserved",
+        "authors": [
+          "Verified-zkEVM/VCVio contributors"
+        ],
+        "relationship": "Pinned upstream definitions anchored in the root statement.",
+        "priority_evidence": "Upstream proves only one-directional single-step oracle run lemmas; the acceptance iffs and sequential cross-oracle rejections proved here are not stated."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-sm-dt-tcr-oracle-disjointness-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-sm-dt-tcr-oracle-disjointness-exact-frontier.json --lean. Locally: lean 4.36 --trust=0 exit0, axioms [propext, Quot.sound], precheck and pnp check as recorded."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2E7A105ECFF46912E9f2eDB947c0d16fDe86C54F",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the Wave2 T1 SM-DT-TCR oracle target after dedup; derived the exact disjointness frontier (challenge acceptance iff below cap and tweak fresh to both histories, collection acceptance iff tweak not challenge-reserved, sequential cross-oracle rejection in both orders); proved in Lean 4.36 with clean axioms."
+  },
+  "limitations": "Exact oracle acceptance/rejection and two-step disjointness only; no SM-DT-TCR advantage bound, reduction or concrete SPHINCS+ security claim is made. Longer interleavings follow by iterating the two-step statements, but are not formalised here."
+}
